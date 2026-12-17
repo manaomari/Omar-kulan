@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>OMAR KULAN | One Platform. Endless Opportunities.</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f6f8;color:#18202d}
+header{background:#101827;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span,footer span{color:#f5b942}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#f5b942}
+button{cursor:pointer;border:0;border-radius:6px;padding:12px 17px;font-weight:bold}
+.gold{background:#f5b942;color:#101827}
+.dark{background:#101827;color:white}
+.red{background:#b42318;color:white}
+.green{background:#16834a;color:white}
+.hero{min-height:420px;padding:75px 7%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#101827ed,#10182755),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600') center/cover}
+.hero-content{max-width:650px}
+.hero h1{font-size:clamp(38px,6vw,65px);margin-bottom:18px}
+.hero p{font-size:18px;line-height:1.7;margin-bottom:20px}
+.section{padding:45px 5%}
+.heading{font-size:28px;margin-bottom:22px}
+.search{display:flex;margin-bottom:22px}
+.search input{flex:1;min-width:0;padding:14px;border:1px solid #ddd;border-radius:6px 0 0 6px}
+.search button{border-radius:0 6px 6px 0}
+.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:20px}
+.categories button{background:white;border:1px solid #ddd;white-space:nowrap}
+.categories button.active{background:#101827;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px #0000000c}
+.card img{width:100%;height:175px;object-fit:cover}
+.card-content{padding:15px}
+.card h3{margin:8px 0;font-size:17px}
+.price{font-weight:bold;color:#a56c00;margin:12px 0 5px}
+.budget-label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px}
+.budget-input{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;margin-bottom:12px}
+.card button{width:100%}
+.premium{background:#101827;color:white;padding:50px 7%;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
+.premium h2{font-size:32px;color:#f5b942;margin-bottom:15px}
+.premium p{line-height:1.8;max-width:650px}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;align-items:center}
+.about img{width:100%;border-radius:12px}
+.about p{line-height:1.8;margin:12px 0}
+.form{background:white;padding:24px;border-radius:10px;max-width:650px;margin:auto;box-shadow:0 3px 12px #0000000a}
+.form input,.form select,.form textarea{width:100%;padding:13px;margin:8px 0 16px;border:1px solid #ddd;border-radius:6px}
+.form button{width:100%}
+.notice{font-size:13px;color:#777;line-height:1.7;margin:12px 0}
+.message{font-size:14px;margin-top:15px;color:#187344;line-height:1.6}
+.cart{background:white;padding:22px;border-radius:10px}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee;flex-wrap:wrap}
+.application{background:white;padding:18px;border-radius:9px;margin-bottom:15px;border:1px solid #e5e5e5}
+.application p{margin:7px 0;line-height:1.5}
+.status{font-weight:bold;color:#a56c00}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+footer{background:#101827;color:white;text-align:center;padding:35px 15px;line-height:2}
+@media(max-width:600px){
+header{justify-content:center}
+nav{justify-content:center}
+.hero{padding:55px 6%}
+.section{padding:32px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">OMAR <span>KULAN</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#market">Marketplace</a>
+<a href="#register">Register</a>
+<a href="#premium">Premium</a>
+<a href="#about">About</a>
+<a href="#sell">Become a Seller</a>
+<a href="#cart">Cart (<span id="count">0</span>)</a>
+<a href="#approval">Seller Approval</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Welcome to OMAR KULAN</h1>
+<p>One Platform. Endless Opportunities.</p>
+<p>Discover products, connect with businesses, explore services and create opportunities. Everything you need in one marketplace.</p>
+<button class="gold" onclick="go('market')">Explore Marketplace</button>
+<button class="gold" onclick="go('register')">Create Account</button>
+</div>
+</section>
+
+<section class="section" id="market">
+<h2 class="heading">Explore the Marketplace</h2>
+
+<div class="search">
+<input id="search" placeholder="Search products and services..." oninput="render()">
+<button class="gold" onclick="render()">Search</button>
+</div>
+
+<div class="categories">
+<button class="active" onclick="category('All',this)">All</button>
+<button onclick="category('Electronics',this)">Electronics</button>
+<button onclick="category('Fashion',this)">Fashion</button>
+<button onclick="category('Home',this)">Home</button>
+<button onclick="category('Food',this)">Food</button>
+<button onclick="category('Services',this)">Services</button>
+<button onclick="category('Other',this)">Other</button>
+</div>
+
+<div class="grid" id="products"></div>
+</section>
+
+<section class="section" id="register">
+<h2 class="heading" style="text-align:center">Create Your OMAR KULAN Account</h2>
+<p style="text-align:center;margin-bottom:22px">Join our marketplace as a buyer or seller.</p>
+
+<div class="form">
+<form id="registrationForm">
+<label>Full Name</label>
+<input id="regName" required placeholder="Enter your full name">
+
+<label>Email Address</label>
+<input id="regEmail" type="email" required placeholder="Enter your email">
+
+<label>Phone Number</label>
+<input id="regPhone" type="tel" required placeholder="Enter your phone number">
+
+<label>Account Type</label>
+<select id="regType" required>
+<option value="">Choose account type</option>
+<option>Buyer</option>
+<option>Seller</option>
+<option>Buyer and Seller</option>
+</select>
+
+<button class="dark" type="submit">Create Account</button>
+</form>
+<p id="registrationMessage" class="message"></p>
+<p class="notice">This is a prototype registration. Real accounts require a secure online database and authentication system.</p>
+</div>
+</section>
+
+<section class="section" id="sell">
+<h2 class="heading" style="text-align:center">Seller Registration</h2>
+<p style="text-align:center;margin-bottom:22px">Apply to become an approved seller on OMAR KULAN.</p>
+
+<div class="form">
+<form id="sellerForm">
+
+<label>Full Name</label>
+<input id="sellerName" required placeholder="Your full name">
+
+<label>Business Name</label>
+<input id="businessName" required placeholder="Your business name">
+
+<label>Email Address</label>
+<input id="sellerEmail" type="email" required placeholder="Your email address">
+
+<label>Phone Number</label>
+<input id="sellerPhone" type="tel" required placeholder="Your phone number">
+
+<label>Business Category</label>
+<select id="sellerCategory" required>
+<option value="">Choose category</option>
+<option>Electronics</option>
+<option>Fashion</option>
+<option>Home</option>
+<option>Food</option>
+<option>Services</option>
+<option>Other</option>
+</select>
+
+<label>Business Location</label>
+<input id="sellerLocation" required placeholder="County or town">
+
+<label>Business Description</label>
+<textarea id="sellerDescription" rows="4" required placeholder="Describe your business and products"></textarea>
+
+<button class="dark" type="submit">Submit Seller Application</button>
+</form>
+
+<p id="sellerMessage" class="message"></p>
+<p class="notice">Your application will be marked as pending until the owner reviews it. Submitting an application does not automatically approve a seller.</p>
+</div>
+</section>
+
+<section class="section" id="approval">
+<h2 class="heading" style="text-align:center">Owner Seller Approval Panel</h2>
+<p style="text-align:center;margin-bottom:22px">Review seller applications and approve or reject them.</p>
+
+<div class="form">
+<p class="notice">This demonstration panel stores applications in this browser only. It is not a secure private owner login. A live website needs a protected administrator account and shared database.</p>
+<div id="approvalList"></div>
+</div>
+</section>
+
+<section class="premium" id="premium">
+<div>
+<h2>OMAR KULAN PREMIUM</h2>
+<h3>More Visibility. More Opportunities.</h3>
+<p>Our premium experience is designed to help businesses showcase their brands, reach customers and grow within the marketplace.</p>
+</div>
+<button class="gold" onclick="go('sell')">Join the Marketplace</button>
+</section>
+
+<section class="section" id="about">
+<div class="about">
+<div>
+<h2 class="heading">Our Vision</h2>
+<p>OMAR KULAN is built around one simple idea: bringing people and opportunities together.</p>
+<p>We aim to create a platform where buyers, sellers, entrepreneurs and service providers can connect and grow.</p>
+<p>One platform. Endless opportunities.</p>
+</div>
+<img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900" alt="People together">
+</div>
+</section>
+
+<section class="section" id="cart">
+<h2 class="heading">Your Shopping Cart</h2>
+<div class="cart">
+<div id="items">Your cart is empty.</div>
+<h3 id="total" style="margin:20px 0">Total: KSh 0</h3>
+<button class="gold" onclick="checkout()">Order via WhatsApp</button>
+</div>
+</section>
+
+<section class="section" id="owner">
+<h2 class="heading">Owner Product Manager</h2>
+<div class="form">
+<p class="notice">Prototype product manager. Products added here are saved in this browser only.</p>
+
+<label>Product Name</label>
+<input id="productName" placeholder="Product name">
+
+<label>Price (KSh)</label>
+<input id="productPrice" type="number" min="1" placeholder="Product price">
+
+<label>Category</label>
+<select id="productCategory">
+<option>Electronics</option>
+<option>Fashion</option>
+<option>Home</option>
+<option>Food</option>
+<option>Services</option>
+<option>Other</option>
+</select>
+
+<label>Product Image URL</label>
+<input id="productImage" placeholder="Image URL">
+
+<button class="dark" onclick="addProduct()">Add Product</button>
+<p id="adminMessage" class="message"></p>
+</div>
+</section>
+
+<footer>
+<h2>OMAR <span>KULAN</span></h2>
+<p>One Platform. Endless Opportunities.</p>
+<p>Buy • Sell • Connect • Grow</p>
+<p>Seller support: 0702420686</p>
+<p>© 2026 OMAR KULAN. All Rights Reserved.</p>
+</footer>
+
+<script>
+const OWNER_PHONE="254702420686";
+
+const initialProducts=[
+{id:1,name:"Smartphone",price:15000,category:"Electronics",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
+{id:2,name:"Wireless Headphones",price:2500,category:"Electronics",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
+{id:3,name:"Fashion Collection",price:3000,category:"Fashion",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"},
+{id:4,name:"Modern Sofa",price:25000,category:"Home",image:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"},
+{id:5,name:"Fresh Food",price:800,category:"Food",image:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"},
+{id:6,name:"Business Services",price:1000,category:"Services",image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600"}
+];
+
+let products=JSON.parse(localStorage.getItem("ok_products")||"null")||initialProducts;
+let cart=[];
+let activeCategory="All";
+
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+
+const filtered=products.filter(p=>
+(activeCategory==="All"||p.category===activeCategory)&&
+p.name.toLowerCase().includes(q)
+);
+
+const area=document.getElementById("products");
+
+if(!filtered.length){
+area.innerHTML="<p>No products found.</p>";
+return;
+}
+
+area.innerHTML=filtered.map(p=>`
+<div class="card">
+<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.src='https://placehold.co/500x350?text=Product'">
+<div class="card-content">
+<small>${escapeHTML(p.category)}</small>
+<h3>${escapeHTML(p.name)}</h3>
+<div class="price">Price: KSh ${Number(p.price).toLocaleString()}</div>
+
+<label class="budget-label" for="budget-${p.id}">Your Buying Budget (KSh)</label>
+<input class="budget-input" id="budget-${p.id}" type="number" min="1" placeholder="Enter your buying budget">
+
+<button class="dark" onclick="addToCart(${p.id})">Add to Cart</button>
+</div>
+</div>
+`).join("");
+}
+
+function category(name,button){
+activeCategory=name;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+}
+
+function addToCart(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+
+const budgetInput=document.getElementById("budget-"+id);
+const budget=Number(budgetInput.value);
+
+if(!budgetInput.value||!Number.isFinite(budget)||budget<=0){
+alert("Please enter your buying budget first.");
+budgetInput.focus();
+return;
+}
+
+cart.push({
+id:p.id,
+name:p.name,
+price:Number(p.price),
+budget:budget
+});
+
+updateCart();
+alert("Product added to your cart.");
+}
+
+function updateCart(){
+document.getElementById("count").textContent=cart.length;
+const area=document.getElementById("items");
+
+if(!cart.length){
+area.textContent="Your cart is empty.";
+}else{
+area.innerHTML=cart.map((p,i)=>`
+<div class="cart-item">
+<div>
+<strong>${escapeHTML(p.name)}</strong><br>
+Price: KSh ${p.price.toLocaleString()}<br>
+Your buying budget: KSh ${p.budget.toLocaleString()}
+</div>
+<button onclick="removeItem(${i})">Remove</button>
+</div>
+`).join("");
+}
+
+const sum=cart.reduce((s,p)=>s+Number(p.price),0);
+document.getElementById("total").textContent="Total: KSh "+sum.toLocaleString();
+}
+
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+function checkout(){
+if(!cart.length){
+alert("Your cart is empty.");
+return;
+}
+
+const list=cart.map(p=>
+p.name+" - Price: KSh "+p.price.toLocaleString()+
+" - Buying budget: KSh "+p.budget.toLocaleString()
+).join("\n");
+
+const sum=cart.reduce((s,p)=>s+Number(p.price),0);
+
+const message="Hello OMAR KULAN. I want to order:\n\n"+
+list+"\n\nTotal: KSh "+sum.toLocaleString();
+
+window.open("https://wa.me/"+OWNER_PHONE+"?text="+encodeURIComponent(message),"_blank");
+}
+
+document.getElementById("registrationForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const account={
+name:document.getElementById("regName").value.trim(),
+email:document.getElementById("regEmail").value.trim(),
+phone:document.getElementById("regPhone").value.trim(),
+type:document.getElementById("regType").value
+};
+
+const accounts=JSON.parse(localStorage.getItem("ok_accounts")||"[]");
+
+if(accounts.some(a=>a.email.toLowerCase()===account.email.toLowerCase())){
+document.getElementById("registrationMessage").textContent="This email is already registered.";
+return;
+}
+
+accounts.push(account);
+localStorage.setItem("ok_accounts",JSON.stringify(accounts));
+
+document.getElementById("registrationMessage").textContent=
+"Account registration successful. Welcome to OMAR KULAN!";
+
+this.reset();
+});
+
+document.getElementById("sellerForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const seller={
+id:Date.now(),
+name:document.getElementById("sellerName").value.trim(),
+business:document.getElementById("businessName").value.trim(),
+email:document.getElementById("sellerEmail").value.trim(),
+phone:document.getElementById("sellerPhone").value.trim(),
+category:document.getElementById("sellerCategory").value,
+location:document.getElementById("sellerLocation").value.trim(),
+description:document.getElementById("sellerDescription").value.trim(),
+status:"Pending"
+};
+
+const sellers=JSON.parse(localStorage.getItem("ok_sellers")||"[]");
+sellers.push(seller);
+localStorage.setItem("ok_sellers",JSON.stringify(sellers));
+
+document.getElementById("sellerMessage").textContent=
+"Your application has been submitted. It is now waiting for owner approval.";
+
+const message=
+"New OMAR KULAN seller application\n\n"+
+"Name: "+seller.name+
+"\nBusiness: "+seller.business+
+"\nEmail: "+seller.email+
+"\nPhone: "+seller.phone+
+"\nCategory: "+seller.category+
+"\nLocation: "+seller.location+
+"\nDescription: "+seller.description+
+"\n\nPlease review this application in the Seller Approval Panel.";
+
+window.open("https://wa.me/"+OWNER_PHONE+"?text="+encodeURIComponent(message),"_blank");
+
+this.reset();
+renderApprovals();
+});
+
+function renderApprovals(){
+const sellers=JSON.parse(localStorage.getItem("ok_sellers")||"[]");
+const area=document.getElementById("approvalList");
+
+if(!sellers.length){
+area.innerHTML="<p>No seller applications yet.</p>";
+return;
+}
+
+area.innerHTML=sellers.slice().reverse().map(s=>`
+<div class="application">
+<h3>${escapeHTML(s.business)}</h3>
+<p><strong>Applicant:</strong> ${escapeHTML(s.name)}</p>
+<p><strong>Email:</strong> ${escapeHTML(s.email)}</p>
+<p><strong>Phone:</strong> ${escapeHTML(s.phone)}</p>
+<p><strong>Category:</strong> ${escapeHTML(s.category)}</p>
+<p><strong>Location:</strong> ${escapeHTML(s.location)}</p>
+<p><strong>Description:</strong> ${escapeHTML(s.description)}</p>
+<p class="status">Status: ${escapeHTML(s.status)}</p>
+${s.status==="Pending"?`
+<div class="admin-grid">
+<button class="green" onclick="changeSellerStatus(${s.id},'Approved')">Approve Seller</button>
+<button class="red" onclick="changeSellerStatus(${s.id},'Rejected')">Reject Application</button>
+</div>
+`:''}
+</div>
+`).join("");
+}
+
+function changeSellerStatus(id,status){
+const sellers=JSON.parse(localStorage.getItem("ok_sellers")||"[]");
+const seller=sellers.find(s=>s.id===id);
+if(!seller)return;
+
+seller.status=status;
+localStorage.setItem("ok_sellers",JSON.stringify(sellers));
+renderApprovals();
+
+const message="Hello "+seller.name+
+", your OMAR KULAN seller application has been "+status.toLowerCase()+".";
+window.open("https://wa.me/"+seller.phone.replace(/\D/g,"")+
+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function addProduct(){
+const name=document.getElementById("productName").value.trim();
+const price=Number(document.getElementById("productPrice").value);
+const category=document.getElementById("productCategory").value;
+let image=document.getElementById("productImage").value.trim();
+
+if(!name||!Number.isFinite(price)||price<=0){
+alert("Enter a product name and valid price.");
+return;
+}
+
+if(image){
+try{
+const url=new URL(image);
+if(!["https:","http:"].includes(url.protocol))image="";
+}catch(e){image="";}
+}
+
+products.push({
+id:Date.now(),
+name:name,
+price:price,
+category:category,
+image:image||"https://placehold.co/500x350?text=Product"
+});
+
+localStorage.setItem("ok_products",JSON.stringify(products));
+render();
+
+document.getElementById("adminMessage").textContent="Product added successfully.";
+document.getElementById("productName").value="";
+document.getElementById("productPrice").value="";
+document.getElementById("productImage").value="";
+}
+
+render();
+updateCart();
+renderApprovals();
+</script>
+
+</body>
+</html>
